@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notulen Rapat — Pagu Bulanan & Pesanan Tabung KDKMP</title>
+<meta name="claude:search" content="Halaman notulen rapat tim untuk fitur pagu bulanan dan pesanan tabung LPG 3 kg pangkalan KDKMP di aplikasi MAP. Berisi daftar rapat per tanggal, keputusan, fitur untuk desainer, pertanyaan terbuka, dan transkrip yang bisa dicari. Mirip arsip notulen atau wiki rapat dengan menu samping.">
+<!--
+  CARA MEMPERBARUI HALAMAN INI
+  ============================
+  Setiap notulen disimpan sebagai satu blok <script type="text/markdown" class="notulen"> di bagian bawah file.
+  Isinya Markdown biasa (bisa di-export dari Claude Docs: menu ⋯ > Export > Markdown).
+
+  Menambah notulen baru:
+    1. Salin satu blok <script type="text/markdown" class="notulen" ...> ... </script> di bawah.
+    2. Ubah data-id (unik, contoh: 2026-12-21), data-date (contoh: 21 Des 2026), dan data-title.
+    3. Tempel isi Markdown notulen di dalamnya. Hapus judul "# ..." dan baris tanggal di bawahnya.
+    4. Simpan, lalu unggah ulang file ini ke hosting (Vercel / GitLab Pages / Netlify) atau kirim filenya.
+  Urutan di halaman otomatis dari blok paling atas = paling baru.
+
+  Mengubah notulen: edit teks Markdown di blok yang sesuai, simpan, unggah ulang.
+  Bagian bernama "## Transkrip" otomatis ditampilkan terlipat.
+  File ini tidak butuh internet atau library luar: bisa dibuka langsung di browser.
+-->
+<style>
+  :root{
+    --bg:#f6f7f5; --paper:#ffffff; --ink:#1d2321; --muted:#5b6662; --line:#dfe4e1;
+    --accent:#1f6b3a; --accent-soft:#e7f2ea; --mark:#fff2a8; --focus:#0b57d0;
+    --radius:10px; --max:780px;
+  }
+  :root{--head:#1f6b3a}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme=light]){ --bg:#141816; --paper:#1c211f; --ink:#e7ece9; --muted:#a3aea9; --line:#323a36; --accent:#7cc795; --accent-soft:#1f3327; --mark:#6b5d12; --focus:#8ab4f8; --head:#173d25; } }
+  :root[data-theme=dark]{ --bg:#141816; --paper:#1c211f; --ink:#e7ece9; --muted:#a3aea9; --line:#323a36; --accent:#7cc795; --accent-soft:#1f3327; --mark:#6b5d12; --focus:#8ab4f8; --head:#173d25; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+  a{color:var(--accent)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--paper);padding:8px 12px;z-index:10}
+  .skip:focus{left:8px}
+  header.top{background:var(--head);color:#fff;padding:20px 24px}
+  header.top h1{margin:0;font-size:1.35rem;line-height:1.3}
+  header.top p{margin:4px 0 0;opacity:.9;font-size:.95rem}
+  .layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;max-width:1180px;margin:0 auto;padding:24px}
+  nav.side{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}
+  .search label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+  .search input{width:100%;padding:10px 12px;font:inherit;font-size:1rem;border:1px solid var(--line);
+    border-radius:8px;background:var(--paper);color:var(--ink)}
+  .search .hint{color:var(--muted);font-size:.85rem;margin:6px 0 0;min-height:1.2em}
+  .meetings{list-style:none;margin:16px 0 0;padding:0}
+  .meetings > li{margin-bottom:8px}
+  .mbtn{display:block;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);
+    border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+  .mbtn[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .mbtn .d{display:block;font-size:.8rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+  .mbtn .t{display:block;font-size:.95rem;line-height:1.35}
+  .badge{display:inline-block;font-size:.72rem;font-weight:700;background:var(--accent);color:#fff;
+    border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+  .toc{list-style:none;margin:6px 0 4px;padding:0 0 0 12px;border-left:2px solid var(--line)}
+  .toc a{display:block;padding:3px 8px;font-size:.9rem;text-decoration:none;color:var(--muted)}
+  .toc a:hover{color:var(--accent)}
+  main{min-width:0}
+  article{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px 32px;max-width:var(--max)}
+  article > .meta{color:var(--muted);font-size:.9rem;margin:0 0 4px;font-weight:600}
+  article h2.title{margin:0 0 20px;font-size:1.55rem;line-height:1.3}
+  article h2{font-size:1.3rem;margin:32px 0 10px;padding-top:8px;border-top:1px solid var(--line);scroll-margin-top:16px}
+  article h3{font-size:1.08rem;margin:22px 0 6px;scroll-margin-top:16px}
+  article p{margin:0 0 12px}
+  article ul,article ol{margin:0 0 12px;padding-left:24px}
+  article li{margin:3px 0}
+  li.task{list-style:none;margin-left:-22px}
+  li.task::before{content:"☐";margin-right:8px;color:var(--muted)}
+  .tablewrap{overflow-x:auto;margin:0 0 16px;border:1px solid var(--line);border-radius:8px}
+  table{border-collapse:collapse;width:100%;font-size:.93rem}
+  th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{background:var(--accent-soft)}
+  tr:last-child td{border-bottom:0}
+  details.transcript{border:1px solid var(--line);border-radius:8px;padding:0 16px;margin-top:8px}
+  details.transcript > summary{cursor:pointer;padding:12px 0;font-weight:600}
+  details.transcript[open] > summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+  mark{background:var(--mark);color:inherit;padding:0 1px;border-radius:2px}
+  .empty{color:var(--muted)}
+  footer{max-width:1180px;margin:0 auto;padding:0 24px 32px;color:var(--muted);font-size:.85rem}
+  .printbtn{margin-top:16px;padding:8px 12px;font:inherit;font-size:.9rem;border:1px solid var(--line);
+    background:var(--paper);color:var(--ink);border-radius:8px;cursor:pointer}
+  @media (max-width: 860px){
+    .layout{grid-template-columns:1fr;padding:16px}
+    nav.side{position:static;max-height:none}
+    article{padding:20px 18px}
+  }
+  @media print{
+    header.top,nav.side,footer,.skip{display:none}
+    .layout{display:block;padding:0}
+    article{border:0;padding:0;max-width:none}
+    details.transcript{border:0}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi notulen</a>
+<header class="top">
+  <h1>MoM</h1>
+  <p>Fitur MAP untuk pangkalan KDKMP · Subsidi Tepat LPG 3 kg</p>
+</header>
+
+<div class="layout">
+  <nav class="side" aria-label="Daftar notulen">
+    <div class="search">
+      <label for="q">Cari di semua notulen</label>
+      <input id="q" type="search" placeholder="Contoh: pagu, GIGR, worker" autocomplete="off">
+      <p class="hint" id="qhint" aria-live="polite"></p>
+    </div>
+    <ul class="meetings" id="meetings"></ul>
+    <button class="printbtn" id="printbtn" type="button" hidden onclick="window.print()">Cetak / simpan PDF</button>
+  </nav>
+  <main id="isi" tabindex="-1">
+    <article id="doc" aria-live="polite"></article>
+  </main>
+</div>
+<footer id="foot"></footer>
+
+<!-- ===================== NOTULEN (paling atas = paling baru) ===================== -->
+<script type="text/markdown" class="notulen" data-id="2026-12-18" data-date="18 Des 2026" data-title="Diskusi desain &amp; lanjutan requirement pagu bulanan dan pesanan tabung">
+## Info rapat
+
+| Item | Detail |
+| --- | --- |
+| Rapat | Diskusi LPG (Teams), 18 Des 2026, mulai sekitar 14.06 WIB, 43 menit |
+| Topik | Diskusi desain dan lanjutan requirement plan pagu bulanan dan pengajuan pesanan tabung untuk agen KDKMP |
+| Peserta (dari layar rapat) | Imam Athaya Rakha (berbagi layar), Balqis Laily Bangsawan, Inayah, Imam Prastio |
+| Rapat sebelumnya | Diskusi LPG 17 Des 2026 (pagu bulanan dan pesanan manual) |
+
+**Yang ditampilkan di layar:**
+
+- Prototipe HTML “MAP KDKMP” dengan panel kontrol: **Opsi 2: dua menu terpisah** dan **Opsi 3: dua menu, tab Penerimaan / Pemesanan**.
+- Delapan use case di prototipe: setup awal belum pernah PO; PO pertama aktif wajib atur otomatis; operasional normal stok menipis; sisa pagu tinggal 50; bulan baru PO belum dibuat; pagu bulan ini habis; pesanan menunggu verifikasi Agen; pesanan dikirim tertahan bertahap.
+- Layar prototipe: beranda MAP (menu “Penerimaan & Pemesanan Tabung” dan “Atur Harga LPG”, label Khusus KDKMP), kartu Pagu Pemesanan Bulanan, Ajukan Pesanan Manual, Daftar Pesanan.
+- Figma “Revamp MAP LPG 3 Kg”: layar Atur Stok Tabung yang sudah ada (tab Penerimaan, Atur Harga, input OTP 4 digit dari Agen).
+- Figma “Revamp Dashboard Verifikator” (sekilas).
+
+Transkrip dibuat dengan pengenalan suara lalu dirapikan manual. Pembicara tidak diberi nama. Bagian yang tidak terdengar jelas ditandai \[tidak jelas\].
+
+## Keputusan dan perubahan
+
+Rapat ini mengubah tiga hal penting dari 17 Des: jumlah pesanan otomatis tidak lagi diatur user, hanya boleh ada satu pesanan aktif, dan penerimaan tabung sepenuhnya lewat GIGR.
+
+| Topik | Rapat 17 Des | Rapat 18 Des |
+| --- | --- | --- |
+| Jumlah pesanan otomatis (worker) | Diatur user KDKMP di MAP (misalnya 100 atau 300) | **Tidak bisa diatur user.** Worker memakai rencana dari ODO |
+| Jumlah pesanan manual | Bebas, asal tidak melebihi sisa pagu | Otomatis terisi sesuai rencana ODO, **bisa diubah**, maksimal sesuai setting ODO / sisa pagu |
+| Pesanan per hari | Bisa mengajukan lagi kapan saja selama pagu ada | **Satu pesanan aktif dulu.** Tidak bisa ajukan lagi selama masih menunggu verifikasi Agen |
+| Status pesanan | Terkirim/menunggu, berhasil, gagal (melebihi pagu) | **Menunggu verifikasi, Disetujui, Diterima, Gagal** (gagal = tidak ada respons Agen 1×24 jam) |
+| Pengurang pagu | Terealisasi + sedang dipesan | Pesanan **menunggu dan disetujui** sudah langsung mengurangi sisa pagu |
+| Rencana PO bulanan | Rencana vs terealisasi per tanggal | **Hanya rencana** dari ODO. Penerimaan dicatat di GIGR (tambah kolom tanggal dipesan dan tanggal diterima) |
+| Tanggal kirim di form manual | Default hari ini | Tanggal pesan = hari ini (terkunci). Tanggal kirim diberi info “menunggu respons Agen” karena Agen yang menentukan |
+| Worker | Berjalan dini hari jika stok minimum | Tetap. **Jangan tampilkan status aktif/dijeda**; cukup info sinkronisasi (“pesanan stok diperbarui setiap hari jam ...”) |
+| Batas stok menipis | 5 tabung | Tetap 5 (prototipe: stok ≤ 5) |
+| Penempatan menu | Menu sendiri atau di dalam Stok | Opsi: **Pesanan** (menu sendiri) + **Atur Stok dan Harga** (GIGR + harga digabung). Desainer diminta memberi opsi. Pangkalan biasa tidak diubah |
+
+**Keputusan lain:**
+
+1. Stok di pemesanan otomatis **tidak perlu ditampilkan**.
+2. **Terima tabung (GIGR)** aktif hanya jika PO sudah di-set dan ada pesanan berstatus Disetujui. Alurnya sama seperti GIGR: input kode (4 digit) dan foto petugas. Setelah dikonfirmasi, status berubah dari Disetujui ke Diterima.
+3. **Dua titik masuk penerimaan:** dari menu penerimaan (input kode) dan dari kartu pesanan di daftar pesanan.
+4. **Penerimaan sebagian tidak didukung:** jika pesan 100 dan Agen baru kirim 80, GIGR menunggu sampai diterima penuh (perlu konfirmasi, lihat pertanyaan terbuka).
+5. **Pesanan gagal** bisa diajukan ulang oleh user. Untuk pesanan otomatis, worker akan mengajukan lagi.
+6. **Bulan baru, PO belum dibuat:** tampilan sama seperti setup awal, ditambah ringkasan PO bulan lalu. Urutan bulan: bulan sebelumnya di kiri, bulan ini di kanan (default bulan ini).
+7. **Sisa pagu tinggal 50:** user masih bisa pesan manual sampai 50.
+8. **Pagu habis:** info “Pagu bulanan sudah habis. Revisi PO di ODO untuk menambah pagu.”
+9. **Stok menipis** muncul di beranda dan di halaman pemesanan. Jika user tidak pesan manual, worker membuat pesanan otomatis.
+10. Ada **konfirmasi** sebelum pesanan manual dikirim. Pesanan tidak bisa diubah atau dibatalkan setelah diajukan (teks prototipe).
+11. KDKMP **tidak bisa menyalurkan ke pengecer** (aturan tambahan, disebut sekilas).
+12. **Langkah berikutnya:** prototipe dirapikan untuk **grooming hari Senin**; prototipe HTML akan di-deploy (Vercel/GitLab) agar bisa dibuka lewat link. Topik terpisah: cari dashboard verifikasi aduan pelanggan di console.
+
+## Fitur untuk desainer
+
+Delapan bagian UI, semuanya khusus KDKMP di Web MAP; pangkalan biasa tetap seperti sekarang. Pakai delapan use case di prototipe sebagai daftar state yang harus didesain.
+
+### 1. Struktur menu (beri opsi)
+
+- **Opsi A, dua menu:** “Pesanan” (menu sendiri) dan “Atur Stok dan Harga” (GIGR + atur harga digabung). Ini yang paling condong di rapat.
+- **Opsi B, satu menu dengan tab:** “Pemesanan & Penerimaan Tabung” dengan tab Penerimaan / Pemesanan (Opsi 3 di prototipe), atur harga terpisah.
+- **Opsi C, tiga tab scrollable:** Pesanan, Penerimaan, Atur Harga.
+- Label “Khusus KDKMP” di beranda. Nama menu belum final (kandidat: Pesanan, Pengaturan Produk, Atur Stok dan Harga).
+- Pangkalan biasa tidak berubah. Perbedaan UI antara KDKMP dan pangkalan biasa sebaiknya tidak terlalu mencolok.
+
+### 2. Beranda dan pengingat stok menipis
+
+- Kartu stok dan harga di beranda.
+- Banner stok menipis saat stok ≤ 5 tabung, dengan tombol “Pesan Sekarang”. Muncul juga di halaman pemesanan.
+- Jika pesanan otomatis akan berjalan, beri tahu user bahwa worker akan memesan jika ia tidak pesan manual.
+
+### 3. Kartu Pagu Pemesanan Bulanan
+
+- Maksimal pagu per bulan (contoh 3.000 tabung), bulan, status PO (PO Aktif).
+- Sisa pagu besar (contoh 3.000 sisa dari 3.000) dengan progress bar.
+- Rincian: **Diterima (GIGR)** dan **Sedang dipesan** (menunggu + disetujui). Keduanya sudah mengurangi sisa pagu.
+- Info sinkronisasi data terakhir (contoh “Sinkronisasi data terakhir 17 Des 2026, 08.12”).
+- Tautan “Lihat Rencana PO Bulanan”.
+- State: belum pernah PO (semua terkunci kecuali Terima Tabung), bulan baru belum PO (tampilkan ringkasan bulan lalu + ajakan set PO di ODO), sisa pagu kecil (contoh 50), pagu habis (info revisi PO di ODO).
+
+### 4. Rencana PO Bulanan (hanya lihat)
+
+- Daftar rencana per tanggal dari ODO, tanpa kolom diterima.
+- Navigasi bulan: bulan sebelumnya di kiri, bulan ini di kanan, default bulan ini.
+
+### 5. Pesanan otomatis (info saja)
+
+- Kartu “Pesanan Otomatis”: jumlah per pesanan dari rencana ODO, jadwal (00.01 jika stok ≤ 5).
+- **Tidak ada pengaturan jumlah dan tidak ada toggle aktif/dijeda.** Ganti dengan info “Pesanan stok diperbarui setiap hari jam ...”.
+- Use case 2 “PO pertama aktif, wajib atur otomatis” perlu dicek ulang karena user tidak lagi mengatur jumlah.
+
+### 6. Ajukan Pesanan Manual
+
+- Aktif hanya jika PO aktif, sisa pagu > 0, dan tidak ada pesanan yang masih menunggu verifikasi.
+- Form: jumlah tabung (terisi otomatis sesuai rencana ODO, bisa diubah, tampilkan sisa pagu, maksimal sisa pagu); tanggal pesan hari ini (terkunci); tanggal kirim dengan info “menunggu respons Agen”; foto tabung kosong (status “belum final” di prototipe).
+- Helper: boleh berbeda dari rencana harian ODO selama tidak melebihi sisa pagu.
+- Info: pesanan tidak bisa diubah atau dibatalkan setelah diajukan; stok bertambah setelah tabung diterima lewat GIGR.
+- Dialog konfirmasi sebelum kirim, lalu langsung ke daftar pesanan.
+- Error: jumlah melebihi sisa pagu (contoh sisa 50, input lebih dari 50).
+
+### 7. Daftar dan detail pesanan
+
+- Tab: Semua, Menunggu, Disetujui, Diterima, Gagal.
+- Kartu pesanan: sumber (Manual/Otomatis), jumlah, tanggal pesan, tanggal kirim (dari Agen), status.
+- **Menunggu verifikasi:** belum ada konfirmasi Agen; tombol ajukan pesanan terkunci.
+- **Disetujui:** sudah ada tanggal kirim dari Agen; tombol “Terima Tabung” muncul.
+- **Diterima:** sudah dikonfirmasi lewat GIGR.
+- **Gagal:** tidak ada respons Agen 1×24 jam / lewat 23.59; tombol “Ajukan Ulang”.
+- Pesanan bulan lalu tetap bisa dilihat (riwayat).
+
+### 8. Terima Tabung (GIGR)
+
+- Aktif hanya jika ada pesanan Disetujui.
+- Dua titik masuk: menu penerimaan (input kode 4 digit dari Agen) dan tombol di kartu pesanan.
+- Input kode OTP 4 digit + foto petugas sebagai bukti, lalu status berubah ke Diterima dan stok bertambah.
+- Riwayat GIGR: tambah kolom tanggal dipesan dan tanggal diterima.
+
+### Di luar cakupan
+
+- Membuat atau merevisi PO (ODO).
+- Perubahan menu pangkalan biasa.
+- Dashboard verifikasi aduan pelanggan (topik terpisah).
+
+## Pertanyaan terbuka
+
+Empat pertanyaan dari rapat 17 Des terjawab; sisanya masih terbuka atau muncul baru.
+
+**Terjawab di rapat ini:**
+
+| Pertanyaan 17 Des | Jawaban 18 Des |
+| --- | --- |
+| Pemicu worker | Daily, tapi akan berjalan otomatis ketika stok ≤ 5 dan user belum pesan manual hari itu; worker berjalan 00.01 |
+| Berapa kali pesanan manual per hari | Satu pesanan aktif dulu; tidak bisa pesan lagi selama menunggu verifikasi |
+| Lokasi pengingat stok menipis | Beranda dan halaman pemesanan |
+| Waktu respons dan status “menunggu” | Jika tidak ada respons Agen 1×24 jam, status Gagal dan user bisa ajukan ulang |
+
+**Masih terbuka:**
+
+- [ ] Posisi dan nama menu: dua menu (Pesanan + Atur Stok dan Harga), satu menu dengan tab, atau tiga tab? Desainer diminta memberi opsi.
+- [ ] Batas gagal: 1×24 jam sejak diajukan, atau lewat 23.59 di hari yang sama? Keduanya disebut.
+- [ ] Tanggal kirim di form manual: ditampilkan dengan info “menunggu respons Agen”, atau dihilangkan?
+
+## Transkrip
+
+Dirapikan agar mudah dibaca (kata pengisi dan pengulangan dihapus, makna tetap). Pembicara tidak diberi nama. Catatan dalam \[kurung siku\] adalah tambahan saya. Bagian awal rekaman dimulai saat pembahasan prototipe sudah berjalan.
+
+**\[00:03\]** Di sini ada info diterima (GIGR) dan info yang sedang dipesan. Tadi sempat ngobrol dengan Pak \[nama tidak jelas\], katanya “sedang dipesan” ini terkait status menunggu dan dikirim. Jadi kalau ada pesanan yang menunggu atau dikirim, itu sudah terhitung, pagunya langsung berkurang.
+
+**\[00:38\]** Jadi kalau ada yang sedang dipesan, sisa tabungnya otomatis berkurang. Mungkin kartunya perlu disesuaikan, ada yang terealisasi dan lain-lain.
+
+**\[00:50\]** — Pokoknya kalau sudah ada respons dari SIMELON, sudah ada tanggal akan dikirim, atau sudah diverifikasi akan dikirim, itu sudah jadi pengurang pagu.
+
+**\[01:06\]** Lalu di sini ada “Lihat Rencana PO Bulanan”, yang kemarin. Data dari ODO: rencananya berapa, diterimanya berapa. Tapi perlu konfirmasi.
+
+**\[01:27\]** Pertanyaan tadi: apakah memungkinkan memesan lebih dari satu kali dalam satu hari? Misalnya di ODO dia pesan 100, tapi KDKMP-nya lagi ramai, butuh cepat, mau pesan lagi. Misalnya dia sudah pesan jam 7, diantar Agen jam 12, jam 3 stoknya sudah habis lagi dan mau pesan. Memungkinkan atau tidak? Soalnya akan berpengaruh ke sini: rencananya per tanggal, ternyata kebutuhan di lapangan lebih cepat. Apakah di sini bisa berubah jadi 200 diterima?
+
+**\[02:39\]** Tanggal diterima juga akan berbeda dengan tanggal dipesan. Acuan di sini bagaimana? Misalnya tanggal 1 Desember 100, tapi di lapangan beda-beda. Ada yang langsung diantar hari ini, misalnya pesan jam 7 pagi.
+
+**\[03:05\]** — Nggak mungkin langsung. Paling mungkin beda hari biasanya.
+
+**\[03:12\]** — Kalau saya pesan tanggal 18 hari ini, pesan 100, diterimanya paling cepat besok. Itu masuk diterima tanggal 17 atau 18? — Harusnya 18, saat dia menerima.
+
+**\[03:38\]** Makanya enaknya seperti model GIGR. 100 tabung dipesan, tapi diterimanya misalnya 80 di tanggal sekian. Seperti model GIGR: ada tanggal pemesanan, nanti ada tanggal diterima.
+
+**\[04:14\]** — Tapi rencana PO bulanan perlu ditampilkan juga?\
+— Iya.
+
+**\[04:31\]** — Rencana-rencana saja ya. Yang diterima dipisah, masuk ke GIGR saja. — Iya. Jadi di GIGR nanti ada satu kolom lagi: tanggal dipesan kapan, tanggal diterima kapan. Bisa dibuat seperti itu.
+
+**\[04:51\]** — Boleh, seperti itu. Ini cukup untuk rencana saja.\
+— Berarti tidak ada kolom diterima?\
+— Iya, diterimanya masuk ke GIGR saja.
+
+**\[05:01\]** — Oke, berarti semua info di sini diambil dari ODO ya. — Ya.
+
+&#91;Jeda sekitar 7 menit tanpa pembicaraan di rekaman, 05:06–12:50\]
+
+**\[12:50\]** — Maaf, maaf. Lanjut lagi boleh?\
+— Oke.
+
+**\[13:00\]** Ini untuk use case PO pertama, wajib atur otomatis. Sebelumnya mau tanya soal GIGR yang dulu didiskusikan untuk use case pangkalan. Di lapangan, misalnya pangkalan pesan 100 tabung ke Agen, tapi Agen cuma punya stok 80 dan sudah drop 80. Harusnya masih sisa 20. GIGR-nya langsung, atau setelah user menerima sisa 20 tabung tadi?
+
+**\[13:36\]** — Nunggu sampai 100. Nunggu yang 20 datang lagi.\
+— Oh, berarti harus diterima full dulu, baru GIGR?\
+— Iya, nggak bisa dikoreksi. \[tidak jelas\]
+
+**\[13:52\]** Oke, next. Use case ketiga, operasional normal, stok menipis. Misalnya stoknya tinggal 4. Notifikasi stok menipis ada di halaman beranda dan di halaman pemesanan tabung. Jadi user bisa mengajukan dengan dua cara.
+
+**\[14:20\]** Di pengaturan penjadwalan otomatis, kalau stok sudah di bawah 5, misalnya hari ini dia belum pesan apa-apa padahal sudah ada notifikasi, karena pesanan otomatisnya aktif, kalau user tidak pesan lewat ajukan manual, nanti otomatis dibuatkan pesanan otomatis.
+
+**\[14:45\]** Kita cek flow ajukan pesanan manual. User klik Ajukan Pesanan Manual. Jumlah tabung di sini nanti otomatis sudah terisi sesuai yang ada di ODO. User paling menginput foto tabung kosong sebagai bukti. Lalu tanggal pesan dan tanggal kirim.
+
+**\[15:16\]** Apakah perlu ditampilkan, atau tanggal pesan saja? Karena tanggal kirim ujung-ujungnya di lapangan akan dikoreksi juga oleh Agen.
+
+**\[15:26\]** — Tanggal pesan juga tidak apa-apa, otomatis hari ini. — Nanti saat mau submit, saat klik, ada notif konfirmasi lagi atau tidak?
+
+**\[15:57\]** — Biar ke-notice saja tanggal pesannya. Ya sudah, tidak apa-apa.
+
+**\[16:03\]** — Atau tanggal kirim perlu diinfokan juga, sesuai realita di lapangan? Misalnya tetap 17 Desember, tapi ada hint atau info “menunggu respons dari Agen”.
+
+**\[16:29\]** Oke. Jadi kalau dia sudah ajukan pesanan, dia langsung masuk ke daftar pesanan. Di sini masih yang lama. Harusnya nanti ada 3 atau 4 tab: semua, menunggu, dikirim, diterima. Gagal tidak ada, karena kalau sudah bisa mengajukan, pasti sudah tervalidasi. Sisa pagunya pasti masih ada dan user bisa pesan. Jadi status gagal tidak ada.
+
+**\[17:10\]** — PO yang direncanakan saja bisa fleksibel ya?\
+— Berarti jumlahnya bisa diubah, tapi ada maksimum sesuai yang di-setting di ODO.
+
+**\[17:32\]** — Tapi untuk yang otomatis, jumlah tabungnya tidak bisa di-setting. Yang di worker tidak bisa diatur jumlah tabungnya. Tapi yang manual bisa, maksimal sesuai PO.
+
+**\[18:00\]** — Oke, berarti seperti itu. Yang penting maksimal sesuai setting ODO untuk yang manual. Kalau otomatis, user tidak bisa setting apa-apa.
+
+**\[18:18\]** Untuk yang menunggu verifikasi, berarti belum ada konfirmasi dari Agen. Baru diajukan saja, misalnya pesan jam 12.30, 100 tabung, menunggu verifikasi, Agen belum konfirmasi di SIMELON.
+
+**\[18:38\]** — Agen yang melakukan verifikasi itu otomatis dikirim? — Tidak langsung dikirim. Maksudnya dia konfirmasi. Kalau di SIMELON, kalau Agen approve, berarti pasti disetujui.
+
+**\[18:59\]** — Disetujui saja kali bahasanya, bukan dikirim atau diterima. Karena masih pesanan. Nanti kalau diterima, masuk ke GIGR.
+
+**\[19:16\]** — Kalau disetujui berarti pesanan disetujui. Tapi sudah ada tanggalnya juga kan, kapan dikirim? — Sudah. — Berarti kalau dikirim di tanggal itu, akan masuk ke GIGR. Berhasil.
+
+**\[19:43\]** — Berarti statusnya cuma: menunggu verifikasi dan disetujui. Dua saja ya?\
+— Diterima juga kan?\
+— Diterima di sini maksudnya GIGR.\
+— Oh ya sudah, boleh, kalau ekspektasinya GIGR.
+
+**\[20:25\]** Lanjut: ada pesanan menunggu verifikasi Agen. Misalnya sudah pesan dan sudah disetujui, lalu tabungnya sudah sampai di pangkalan. Misalnya sudah masuk tanggalnya, pangkalan set tanggal 18 sekarang, sudah dikirim dan benar-benar sudah datang sesuai pesanan.
+
+**\[20:59\]** Di sini ada kartu untuk terima tabung. Flow-nya sama seperti GIGR. Saat klik, disuruh input kode dan evidence foto petugasnya. Ketika penerimaan dikonfirmasi, status otomatis berubah dari disetujui menjadi diterima. Diterima di sini maksudnya GIGR.
+
+**\[21:30\]** Jadi sebenarnya ada dua cara: dari penerimaan tabung, atau langsung dari pemesanannya. Ada dua touchpoint untuk GIGR. Tidak cuma dari masukkan 4 digit kode ini, dari riwayat pesanan juga bisa. Misalnya dia sudah terima tabung, baru dia input dari ordernya.
+
+**\[22:13\]** Tadi diskusi dengan Pak \[nama tidak jelas\], mungkin perlu di-clear-kan soal pesanan bisa multiple pengiriman seperti tadi. Itu perlu dipastikan dulu memungkinkan atau tidak, soalnya akan berpengaruh ke flow lain.
+
+**\[22:42\]** — Kalau satu belum dikirim, satu dulu.\
+— Tapi bisa juga sih, maksudnya multiple tanggal?\
+— Multiple tanggal, ataupun di tanggal yang sama. Misalnya hari ini saya pesan, masih menunggu. Lalu saya pesan lagi besok, memungkinkan atau tidak? Atau pesan lagi hari ini?
+
+**\[23:17\]** — Biasanya kalau yang pertama tidak diproses, pasti karena stoknya habis. Pasti pesanan pertama dulu yang diproses. Satu pesanan dulu saja kayaknya.
+
+**\[23:34\]** — Oke, pertanyaan selanjutnya. Apakah ada batas waktu menunggu diproses? Misalnya saya sudah pesan hari ini, manual atau otomatis sama saja, input sendiri atau oleh sistem. Kalau tidak diproses oleh Agen, statusnya menunggu terus. Misalnya Agennya kehabisan stok. Apakah ada waktu, misalnya satu atau dua hari setelah pemesanan tanpa respons Agen, pesanannya bisa dibatalkan, jadi user bisa mengajukan ulang?
+
+**\[24:38\]** — Maksimal berapa ya? Ya boleh. 1×24 jam, mesti dibatalkan. 1×24 jam setelah user mengajukan.
+
+**\[24:55\]** — Ini ada untuk kasus seperti ini: ada pesanan menunggu verifikasi Agen. Misalnya saya sudah mengajukan lewat manual atau otomatis. Ajukan pesanan manual tidak bisa lagi, karena masih menunggu verifikasi Agen. Kalau Agen sudah 1×24 jam, atau di hari itu tidak ada konfirmasi, lewat 23.59 tanpa respons, kemarin sempat dibuat state gagal. Makanya di status tadi ada gagal.
+
+**\[25:42\]** — Kalau tidak ada status cancel, ya sudah langsung dikemas seperti itu. Berarti status gagal tetap ada. — Maksudnya dia mengajukan ulang ya? — Iya, mengajukan ulang.
+
+**\[26:05\]** — Worker kan lagi jalan ya? Worker-nya bisa jalan, jadi kalau dia tidak set lagi, otomatis worker jalan. — Tapi di worker jangan ada informasi “dijeda”. Tetap aktif saja. Dari desain ini kelihatannya seolah-olah worker bisa diaktifkan atau dinonaktifkan.
+
+**\[26:40\]** — Atau seperti ini saja: info sinkronisasi data per berapa jam. “Pesanan stok akan terupdate setiap hari jam sekian.” Begitu juga tidak apa-apa.
+
+**\[27:00\]** Lalu case lain, nomor 5: bulan baru, PO belum dibuat. Misalnya KDKMP sudah set untuk bulan Desember, lalu sudah tahun baru, 1 Januari. Pemesanan tabung sama seperti setup awal belum pernah PO, tapi ada ringkasan untuk lihat PO bulan lalu.
+
+**\[27:33\]** Paling mungkin masih kelihatan, misalnya sekarang Januari, tapi ada info “Anda belum set di ODO, perlu di-set terlebih dahulu”.
+
+**\[27:48\]** — Tapi tadi ada protes soal ini: November di kanan, Desember di kiri. Maunya bulan sebelumnya di sebelah kiri. Default bulan ini tidak apa-apa, posisinya saja di kanan. Benar-benar sesuai urutan.
+
+**\[28:22\]** Lalu ada satu state lagi: sisa pagu tinggal 50. Dia masih bisa mengajukan pemesanan kan? Pemesanannya masih sama. Sisa pagunya 50, tapi seperti case tadi, dia masih bisa mengajukan pesanan manual, misalnya mau membulatkan ke 100. Kalau dia mau pesan 50, berarti di sini input 50 saja, sekalian ambil foto tabung dan lain-lain, lalu ajukan pesanan.
+
+**\[29:00\]** Lalu ada case pagu bulanan sudah habis. Misalnya pagu bulanan di-set 3.000 tabung, sudah habis. Ini mungkin nanti ada revisi. Sekarang sudah ada infonya: “Pagu bulanan sudah habis, revisi PO di ODO”. Atau info kalau mau menambah pagu atau melakukan pesanan tabung, buat di ODO lagi.
+
+**\[29:47\]** Itu saja kurang lebih. Oh iya, soal penerimaan tabung tadi: terima tabung akan aktif kalau dia sudah set PO, plus ada pesanan yang sedang aktif, yang sudah disetujui. Kalau ada pesanan yang sudah disetujui, baru terima tabungnya aktif.
+
+**\[30:20\]** — Berarti kalau pangkalan biasa, nama menunya apa? Penerimaan tabung? — Kalau dipisah jadinya penerimaan tabung. Atau sama seperti existing saja, karena belum ada improvement di pangkalan. Kalau tidak ada improvement, mungkin perbedaannya di situ untuk saat ini. Daripada menunya tambah banyak, masih sesuai existing saja untuk pangkalan. Ini khusus untuk KDKMP.
+
+**\[31:00\]** — Kalau satu menu, sekarang namanya “Pemesanan dan Penerimaan Tabung”, dan atur harga tersendiri. Ini dari Claude-nya, belum final. Kalau ada feedback atau saran kalau digabung seperti apa, bisa disampaikan. Di sini ada stok, pesanan, dan harga.
+
+**\[31:57\]** Yang membedakan menu terpisah atau digabung cuma ini saja, Nai, di dalam halaman ini.
+
+**\[32:12\]** — Atau dibikin tiga? Tidak apa-apa dibikin tiga: pesanan, penerimaan, dan harga. Kebanyakan nggak, tiga? — Bisa, tapi paling scrollable karena teksnya besar-besar. Biar nanti kalau pangkalan biasa cuma dua, jadi tidak susah dari sisi FE.
+
+**\[32:44\]** — Oh, berarti kalau seperti itu, pangkalan biasa ada perubahan juga. Soalnya pangkalan biasa ada yang pakai GIGR, ada yang tidak. — Paling dibuat scrollable, Nai.
+
+**\[33:13\]** — Tiga menu ya, Taya? Di dalamnya ada submenu lagi: pemesanan, penerimaan, atur harga. Seperti Laporan Penjualan, ada tiga lagi di dalamnya. Makin dalam, tapi tidak apa-apa.
+
+**\[34:00\]** — Pokoknya dari sisi UI tidak terlalu terlihat perbedaan antara yang aktif GIGR dan pesanan ini, perbedaan KDKMP dengan pangkalan.
+
+**\[34:18\]** — Ada saran nama title untuk pesanan? “Pesanan” saja ya?\
+— Pesanan.\
+— Lalu atur harga. Nama menunya apa? Pengaturan tabung? Pengaturan produk? LPG 3 kg?\
+— Oke, nanti kita coba.
+
+**\[35:07\]** — Karena ada pemesanan dan penerimaan. Kalau diubah seperti ini, berarti untuk KDKMP menunya terpisah. Pangkalan yang sekarang dipisah atau tidak? — Pangkalan sekarang bentuknya seperti ini, digabung.
+
+**\[35:51\]** — Coba ya, misalnya penerimaan. Kalau tetap dua: satu Pesanan, satu Atur \[stok dan harga\]. Untuk pangkalan biasa cuma satu. Ya sudah, Taya cuma bikin dua: Pesanan sendiri.
+
+**\[36:39\]** — Yang lama tetap digabung, soalnya GIGR juga tidak banyak. Kalau GIGR pangkalan, ya update satu menu. Abaikan nama menunya saja.
+
+**\[36:58\]** — Kalau Pesanan sendiri, GIGR dan atur harga digabung. GIGR itu namanya apa? Atur Stok? Atur Stok dan Harga Tabung. Lalu Pesanan menu sendiri. Jadi cuma dua tab. — Ya sudah, nanti kasih opsinya saja.
+
+**\[38:01\]** — Bentuknya seperti ini untuk pangkalan, tapi kalau tidak ada pemesanan, ya hilang semua. — Kalau tidak mau banyak perubahan, pangkalan jangan disentuh dulu, karena belum ada perubahan. Berarti bedanya memang di KDKMP karena ada fitur pemesanan.
+
+**\[38:44\]** — Kalau nanti ada improvement di pangkalan, setidaknya konsepnya sama ya. Atau ada perlakuan tersendiri? — Ada perlakuan sendiri juga: KDKMP tidak bisa menyalurkan ke pengecer.
+
+**\[39:05\]** \[Obrolan soal harga LPG di KDKMP yang lebih murah sehingga pengecer membeli ke KDKMP. Angka harga yang disebut tidak jelas di rekaman.\]
+
+**\[39:52\]** — Tidak mau banyak perubahan. — Oke. Paling itu untuk KDKMP, perbedaan menu terpisah atau digabung.
+
+**\[40:05\]** — Tapi statusnya tidak sebanyak tadi kan? Menunggu verifikasi, sama diterima tadi ya?\
+— Ada empat, ada gagal tadi kan.\
+— Gagal: diajukan ulang, tidak ada respons selama 1×24 jam sejak mengajukan. Manual ataupun otomatis. Kalau worker, nanti diajukan lagi.
+
+**\[41:02\]** — Ini perlu Figma, atau untuk show ke Pertamina bentuk seperti ini juga tidak apa-apa? Biar kita rapikan yang di sini saja. — Pokoknya ini penting untuk grooming Senin dulu, sudah bisa kira-kira.
+
+**\[41:43\]** — Tapi kalau mau dibuka, link-nya bisa public?\
+— Tidak bisa public, harus di-invite.\
+— Ya sudah, Taya, share di grup.\
+— Mungkin bisa saya bikin prototipe HTML biar bisa di-deploy di Vercel atau GitLab, biar bisa diakses semua yang punya link-nya.
+
+**\[42:14\]** — Sudah itu saja. Sama yang tadi saya bilang: dashboard verifikasi aduan pelanggan di mana? Di dashboard console? — Oke, nanti coba kita cari dulu.
+
+**\[43:09\]** — Oke. Dadah semuanya.
+
+</script>
+
+<script type="text/markdown" class="notulen" data-id="2026-12-17" data-date="17 Des 2026" data-title="Plan pagu bulanan dan pengajuan pesanan tabung manual">
+## Info rapat
+
+Tim sepakat membuat alur pemesanan stok baru khusus KDKMP di Web MAP: menampilkan pagu bulanan dari PO ODO, mengunci pemesanan jika belum ada PO, dan mengizinkan pesanan manual selama pagu masih ada.
+
+| Item | Detail |
+| --- | --- |
+| Rapat | Diskusi LPG (Teams), 17 Des 2026, sekitar 11.13–11.51 WIB, 38 menit |
+| Topik | Plan pagu bulanan dan pengajuan pesanan tabung secara manual untuk agen KDKMP |
+| Peserta (dari layar rapat) | Didik Eko Pramono, Balqis Laily Bangsawan, Inayah (berbagi layar), Imam Prastio, Imam Athaya Rakha |
+| Ditampilkan di layar | Halaman Notion “Alur Proses Bisnis Integrasi MAP - SIMELON (Pemesanan Tabung LPG KDMP)” (diagram swimlane, 7 tahap) |
+| Juga disebut di audio | “Pram” (meminta UI segera), “Mas Faisal” |
+
+Transkrip dibuat dengan pengenalan suara dari rekaman, lalu dirapikan manual. Pembicara tidak bisa dikenali dari audio, jadi kalimat tidak diberi nama. Bagian yang tumpang tindih atau tidak terdengar ditandai \[tidak jelas\]. Cek kembali nama, angka, dan istilah sesuai ingatan Anda tentang rapat.
+
+## Keputusan
+
+KDKMP membuat rencana bulanan di ODO; Web MAP hanya menampilkan rencana itu, mengecek pagu, dan memungkinkan user memesan (otomatis atau manual) selama sisa pagu masih ada.
+
+1. **PO bulanan dibuat di ODO, bukan di MAP.** Satu PO per bulan berisi rencana harian untuk setiap tanggal (contoh: Januari 2027, 3.000 tabung, 100 per hari). PO diajukan di bulan sebelumnya. SIMELON memvalidasi dan menyetujuinya.
+2. **Tidak ada PO = tidak bisa memesan.** MAP mengecek ke SIMELON (API) apakah pangkalan KDKMP sudah punya PO dan pagu aktif. Jika belum, menu stok/pesanan terkunci dan muncul pemberitahuan untuk membuat PO di ODO dulu.
+3. **PO bisa dibuat atau direvisi di bulan berjalan,** tetapi hanya lewat ODO. Revisi bisa menambah pagu (misalnya kembali ke 3.000).
+4. **MAP menampilkan rencana PO dan status pagu:** total pagu, terealisasi (terkirim), sedang dipesan (pending, belum GIGR), dan sisa pagu. Contoh: 3.000 − 100 terealisasi − 100 pending = sisa 2.800.
+5. **Menu baru “Pesanan Tabung” khusus KDKMP.** Pangkalan biasa tetap memakai journey yang sekarang; menu ini harus pas tanpa membuat navigasi mereka ramai.
+6. **Pesanan otomatis oleh worker.** Worker MAP berjalan dini hari (off-peak, sekitar 00.01). Worker memesan jika stok mencapai batas minimum dan belum ada pesanan yang diajukan hari itu. Jumlahnya diatur oleh user KDKMP di MAP (misalnya 100 atau 300 per pesanan). Tidak perlu foto.
+7. **Pesanan manual di MAP.** Tersedia setelah PO/pagu ada, kapan saja, walaupun stok belum menipis. Default: pesan hari ini, kirim hari ini. Yang diisi adalah jumlah (dan mungkin foto, lihat pertanyaan terbuka).
+8. **Hanya satu batas keras untuk jumlah:** pesanan tidak boleh melebihi sisa pagu bulanan (dan kapasitas truk). Jumlah tidak harus sama dengan rencana harian ODO. SIMELON menolak pesanan di atas sisa pagu, dan user harus merevisi jumlahnya.
+9. **Batas pengingat stok menipis: 5 tabung untuk sementara** (angka 2, 10, dan 15 juga sempat disebut).
+10. **Pesanan tidak menambah stok.** Stok baru bertambah setelah tabung diterima lewat GIGR. Riwayat GIGR tetap seperti sekarang; semua pangkalan KDKMP otomatis memakai GIGR.
+11. **Koreksi jadwal oleh agen:** agen LPG bisa mengoreksi tanggal kirim aktual; SIMELON mengirim pembaruan ke MAP lewat callback, dan MAP menampilkan tanggal kirim terbaru per pesanan (dari diagram alur, tidak dibahas detail).
+12. **Langkah berikutnya:** grooming dengan Mas Faisal (“besok sore”, 18 Des); UI dibutuhkan segera agar tim dev bisa membayangkannya; checkpoint ke Pertamina tanggal 28, desainer mungkin perlu ikut. Libur tanggal 24–25 Des.
+
+## Fitur untuk desainer
+
+Tujuh bagian UI di Web MAP, semuanya hanya terlihat oleh pangkalan KDKMP. Referensi: diagram swimlane “Alur Proses Bisnis Integrasi MAP - SIMELON” di Notion.
+
+### 1. Akses menu dan penguncian
+
+- Menu baru “Pesanan Tabung” (nama sementara), hanya tampil untuk pangkalan KDKMP. Pangkalan biasa tidak melihat perubahan.
+- Posisi belum final: menu sendiri, atau bagian di dalam menu Stok. Sebaiknya dekat dengan rekap stok/penyaluran.
+- Saat dibuka, MAP mengecek ke SIMELON apakah ada PO dan pagu aktif untuk bulan berjalan.
+- **Kondisi terkunci (belum ada PO):** user tidak bisa memakai menu. Tampilkan pemberitahuan bahwa pagu belum tersedia dan PO harus dibuat dulu di ODO Pertamina. Sebutkan bahwa PO masih bisa dibuat di bulan berjalan.
+- **Kondisi error:** SIMELON tidak bisa diakses (copy + tombol coba lagi).
+
+### 2. Ringkasan pagu (highlight di atas)
+
+- Bulan dan status PO (aktif).
+- Empat angka: total pagu, sudah terealisasi (terkirim), sedang dipesan (pending, belum diterima lewat GIGR), sisa pagu.
+- Total pagu bisa naik di tengah bulan setelah revisi PO di ODO, jadi angka harus diperbarui dari SIMELON.
+- Gayanya seperti ringkasan di bagian atas menu Stok yang sekarang.
+
+### 3. Daftar rencana bulanan (hanya lihat)
+
+- Satu baris per tanggal (1–30/31) dari PO ODO: jumlah rencana.
+- Di samping rencana: jumlah terealisasi/terkirim per tanggal, agar user melihat rencana vs aktual (misalnya rencana 100, terkirim 80).
+- Tidak bisa diubah di MAP. Semua perubahan lewat ODO.
+
+### 4. Pengaturan pesanan otomatis (worker)
+
+- User KDKMP mengatur jumlah per pesanan otomatis (misalnya 100 atau 300). Jumlah ini boleh berbeda dari rencana harian ODO dan bisa diubah kapan saja.
+- Jelaskan kapan worker berjalan: dini hari (sekitar 00.01) jika stok mencapai batas minimum dan belum ada pesanan hari itu.
+- Validasi: jumlah tidak boleh melebihi sisa pagu (dan kapasitas truk).
+- Tampilkan pesanan otomatis terakhir dan hasilnya.
+
+### 5. Pesanan manual (“Ajukan Pesanan Manual”)
+
+- Aktif hanya jika PO/pagu sudah ada. Bisa kapan saja, walaupun stok belum menipis.
+- Titik masuk: dari menu itu sendiri dan dari pengingat stok menipis.
+- Form: jumlah (wajib); tanggal pesan dan tanggal kirim default hari ini; foto tabung kosong sebagai bukti (perlu dikonfirmasi). Tampilkan sisa pagu di dekat kolom jumlah.
+- Setelah dikirim: diteruskan ke SIMELON untuk divalidasi. Status: terkirim/menunggu, berhasil (masuk pesanan), gagal.
+- **Gagal: jumlah melebihi sisa pagu.** Tampilkan pesan error beserta sisa pagu, dan biarkan user merevisi jumlah.
+- Sebaiknya ada pengecekan jumlah > sisa pagu sebelum dikirim.
+
+### 6. Daftar pesanan dan status
+
+- Setiap pesanan (otomatis atau manual): sumber, jumlah, tanggal pesan, tanggal kirim, status.
+- Tanggal kirim berubah jika agen mengoreksinya (callback dari SIMELON); tampilkan tanggal terbaru.
+- Pesanan yang berhasil belum menjadi stok. Jelaskan bahwa stok baru bertambah setelah penerimaan lewat GIGR; arahkan ke GIGR (Penerimaan Barang).
+
+### 7. Pengingat stok menipis
+
+- Muncul saat stok mencapai batas minimum: 5 tabung untuk sementara.
+- Mengajak user segera memesan, dengan pintasan ke pesanan manual.
+- Lokasi tampilnya belum diputuskan (banner di menu, dashboard, atau push notification).
+
+### Di luar cakupan MAP
+
+- Membuat atau merevisi PO (di ODO).
+- Alur dan riwayat GIGR (tidak berubah; KDKMP otomatis memakai GIGR).
+- Perubahan dashboard console (tidak ada yang diperkirakan).
+
+## Pertanyaan terbuka
+
+Hal-hal ini muncul tanpa jawaban jelas di rapat, atau kurang jelas di audio sehingga belum bisa dipegang.
+
+- [ ] Posisi menu: menu “Pesanan Tabung” sendiri, atau di dalam menu Stok? Nama finalnya apa?
+- [ ] Foto pada pesanan manual: apakah foto tabung kosong wajib? Foto itu harus menunjukkan apa? (Ada yang bertanya kenapa perlu; pesanan worker tidak butuh foto.)
+- [ ] Batas minimum stok: konfirmasi 5 tabung, dan apakah angkanya tetap atau diatur per pangkalan.
+- [ ] Pemicu worker: konfirmasi worker hanya memesan jika stok mencapai batas minimum dan belum ada pesanan hari itu.
+- [ ] Berapa kali pesanan manual boleh diajukan per hari?
+- [ ] Di mana pengingat stok menipis muncul (banner di aplikasi, dashboard, push)?
+- [ ] Waktu respons SIMELON, dan tampilan status “menunggu” jika tidak ada jawaban (rapat menyebut pesanan yang “tidak masuk-masuk”).
+- [ ] Cadangan saat ODO bermasalah: rapat menyebut MAP bisa langsung ke SIMELON. Apakah ini hanya untuk pesanan manual?
+
+## Transkrip
+
+Dirapikan agar mudah dibaca (kata pengisi dan pengulangan dihapus, makna tetap). Pembicara tidak diberi nama. Catatan dalam \[kurung siku\] adalah tambahan saya.
+
+**\[00:06\]** Kemarin itu flow-nya gini. User KDKMP, ketika dia mau jualan, dia harus bikin PO dulu lewat ODO Pertamina.
+
+**\[00:24\]** Ketika dia bikin PO, datanya otomatis masuk ke SIMELON. Artinya SIMELON sudah punya data apakah pangkalan ini sudah memiliki PO dan pagu atau belum, sudah ada perencanaan atau belum.
+
+**\[00:44\]** Jadi menurutku, dari SIMELON harusnya bisa menyediakan API terkait informasi apakah pangkalan KDKMP ini sudah memiliki PO atau belum. Itu kita jadikan dasar apakah user KDKMP bisa mengajukan pesanan atau tidak.
+
+**\[01:07\]** Kalau dia belum punya PO, di sisi MAP harusnya ada notif bahwa dia belum punya PO, sehingga belum bisa mengajukan pesanan. Kalau mau mengajukan pesanan, bikin PO dulu. Notif seperti itu di sisi MAP.
+
+**\[01:31\]** SIMELON harusnya menyanggupi juga API untuk informasi itu.
+
+**\[01:48\]** \[Membahas menu yang ada sekarang\] Produk digabung… harga sama stok ya? Atau sendiri sekarang? Kok lupa. — Kayaknya di menu Atur Produk. \[tidak jelas\]
+
+**\[02:03\]** Berarti kalau dia belum bikin PO, dia tidak bisa buka menunya, muncul notif “belum tersedia”. \[tidak jelas\] Seperti stok 0 gitu ya.
+
+**\[02:24\]** PO-nya ini bentuknya bulanan ya, guys.
+
+**\[02:29\]** — Oh, bulanan?
+
+**\[02:38\]** — Pengirimannya gimana? Langsung sekaligus?\
+— Nggak. Yang tadi aku bilang, untuk PO Januari 2027 misalnya 3.000 tabung. Nanti sudah ada list tanggal 1–31: tanggal 1 berapa yang direncanakan, tanggal 2 berapa. Yang ditunjukkan ke aku dari pangkalan, itu flat. Isinya 100 semua per hari.
+
+**\[03:02\]** — Tapi selalu tiap hari ya? Nggak mungkin dua hari sekali, atau seminggu tiga kali? — Nggak, selalu setiap hari. Pasti dia rencanakan setiap hari.
+
+**\[03:25\]** — Direncanakan sekaligus, atau PO-nya cuma sekali sebulan? — PO-nya satu untuk satu bulan, tapi isinya list setiap hari dari tanggal 1 sampai 30/31.
+
+**\[03:46\]** — Oh, jadi bentuknya per bulan ya?\
+— Iya, bentuk satu bulan, kayak logbook. Misalnya Januari 2027: tanggal, lalu jumlah tabung tanggal 1, berderet sampai tanggal 30, lalu totalnya berapa.
+
+**\[04:12\]** — Ada periode pengajuannya nggak? Misalnya mau pesan untuk Januari, periodenya tanggal 20–30 Desember maksimal? Atau kalau telat tanggal 2 Januari masih bisa merencanakan? — Nggak, dia langsung sebulan. PO-nya sebulan. Yang penting diajukan di bulan sebelumnya.
+
+**\[04:44\]** — Kalau untuk Januari berarti maksimal 31 Desember?
+
+**\[04:48\]** — Nggak, Mas. Ini kita cuma tampilkan, kita tidak bikin di MAP. Dia bikin dari aplikasi ODO. Kalau dari ODO sudah ada, SIMELON yang mengecek: ada nggak pagunya, sudah bikin PO atau belum. SIMELON memastikan datanya ada, lalu SIMELON yang meng-approve. Itu informasi dari Pram.
+
+**\[05:23\]** Yang perlu ditampilkan: kalau dia memang tidak bikin PO, dia tidak bisa buka menu stok di MAP. Dan pagu yang sudah dibikin dari ODO ditampilkan di MAP.
+
+**\[05:42\]** Jadi kita tidak perlu bikin tiap hari, cukup menampilkan data yang sudah dibikin di ODO ke MAP. — Oke, berarti bulanan.
+
+**\[05:54\]** Misalnya dia merencanakan bulan Januari 3.000 tabung, biar gampang hitungnya. Per hari maksimal 100.
+
+**\[06:17\]** Ketika kita cek ke SIMELON, misalnya tanggal 1 Januari sudah terealisasi 100 tabung. Ketika user membuka menu stok, bayanganku pagunya juga berkurang dari 3.000 menjadi 2.900.
+
+**\[06:45\]** — Kayak ada bentuk pesanannya, ada penebusannya. Tapi plan di awal, yang dibuat di step pertama itu? — Nanti kita tampilkan di MAP. — Yang mana, yang untuk pesanan PO? — Iya, list 30 hari itu nanti ditampilkan di MAP, sekalian dengan informasi yang sudah terealisasi dikirim.
+
+**\[07:17\]** Dijadikan satu aja, maksudnya ada menu baru. Menunya apa? Menu Pesanan Tabung.
+
+**\[07:31\]** Tapi ini khusus KDKMP aja ya. Jadi kamu harus bayangin, nanti untuk pangkalan biasa menunya ditaruh di mana biar tidak rempong. Pangkalan biasa tidak ada menu khusus KDKMP ini.
+
+**\[07:49\]** — Mau tanya. Untuk list per bulannya, misalnya saya pesan tanggal 31 Desember. Di GIGR kan ada tanggal pemesanan dan tanggal penerimaan. Berarti semua mengacu ke tanggal pemesanan ya?
+
+**\[08:18\]** — Yang di GIGR ya? Kayaknya untuk GIGR historinya tetap seperti itu saja. Yang dari menu ini pencatatannya beda lagi. Biar tidak membedakan journey pangkalan lain, jadi GIGR tetap seperti itu.
+
+**\[08:46\]** — Nanti yang di sini, kalau tetap pakai GIGR, ada tanggal diterima ya? — Iya, tanggal penerimaan, dan ada tanggal pemesanan.
+
+**\[09:13\]** — Oke, ini beda konteks sedikit. Berarti untuk besok masih aman ya? Masih tetap sesuai flow yang existing? — Iya, itu masih. Dia uji coba dulu pakai GIGR, belum ada menu ini. Nanti dibedakan.
+
+**\[09:45\]** Sekarang kan dari sini ada penerimaan tabung. \[tidak jelas, crosstalk\]
+
+**\[09:53\]** Jadi kita sudah sepakat ada menu baru terkait pesanan stok. Kalau belum ada PO di bulan berjalan, dia tidak akan bisa klik menu itu. Sepakat ya. Paling ada notif: “Kamu belum punya PO.”
+
+**\[10:30\]** — Berarti di bulan berjalan masih bisa bikin PO?\
+— Bisa aja. PO bulan berjalan juga bisa di-update. Misalnya dia sudah pesan 3.000 tabung, bisa ditambah sesuai demand di tokonya. Tapi input-nya harus via ODO.
+
+**\[11:09\]** Misalnya hari ini kita cek, pagunya 2.900 karena tanggal 1 sudah terealisasi 100. Lalu tanggal 2 dia menambah 100 lagi, bisa saja kalau user-nya merasa stoknya kurang. Pagunya bertambah lagi jadi 3.000.
+
+**\[11:48\]** — Penambahannya dari mana, Pak?\
+— Dari sini dia bikin PO lagi, ada revisi PO di ODO.
+
+**\[12:01\]** \[Sinyal jelek, crosstalk\]
+
+**\[12:13\]** Di bulan berjalan, kalau belum bikin PO, masih bisa bikin PO. PO juga bisa di-update atau direvisi dari ODO Pertamina. Balik ke flow: dia cek dulu ada nggak PO-nya, ada nggak pagunya.
+
+**\[12:44\]** — Lalu “Tampilkan Status PO dan Sisa Pagu Siap Pakai”, maksudnya apa, Pram?
+
+**\[13:00\]** — Itu sisa pagunya, Pak. Pagu kan bisa berkurang. Misalnya dari 3.000, di sini tampil 2.900, berkurang sesuai realisasi. Atau dari 2.900 dia pesan lagi 100.
+
+**\[13:29\]** — Berarti secara tampilan mungkin: terealisasi 100, lalu dipesan tapi pending, belum GIGR 100, terus sisanya 2.800.
+
+**\[13:48\]** Kayak yang ada di menu stok sekarang. Misalnya pagunya 3.000, yang sudah terealisasi berapa, misalnya 2.000, sisanya berapa, dan yang posisinya sedang dipesan berapa. Itu jadi highlight di atas, kayak menu stok sekarang.
+
+**\[14:25\]** Satu lagi soal model pesanan tabung. Walaupun pagunya dibikin bulanan dari ODO, pengirimannya tetap harian.
+
+**\[14:48\]** Nanti akan ada auto request. Dia tetap request juga, mau dikirim kapan. Jadi tidak perlu input satu-satu, misalnya hari ini dikirim 100. Kita ambil acuan dari list PO bulanan.
+
+**\[15:04\]** Tapi misalnya ada error dari sistem ODO, tidak bisa diakses, tidak bisa auto request, dari MAP bisa langsung hit ke SIMELON. Ini dari Pram.
+
+**\[15:27\]** Jadi di MAP ada menu untuk mengajukan pesanan: masukkan jumlah tabung yang akan dipesan, berdasarkan acuan perencanaan yang sudah dibikin. Dia tinggal pesan, karena semua rencananya sudah diisi di pagu di ODO.
+
+**\[15:58\]** Misalnya pesanannya tidak masuk-masuk.\
+— Tidak masuk-masuk gimana?\
+— Pesanannya telat-telat gitu, Mas.
+
+**\[16:10\]** Tiap hari dia sudah bikin rencana di ODO. Misalnya besok sudah ada rencana, PO-nya sudah masuk, akan dikirim besok, statusnya approved dari SIMELON. Kalau tidak ada kabar dari SIMELON, atau gagal, kita bisa masukkan manual. Ajukan langsung, kalau auto request ke ODO gagal.
+
+**\[16:44\]** — Cek terus di MAP ya, statusnya?\
+— Iya. Sudah diajukan, dicek, ternyata gagal.
+
+**\[16:57\]** Bayanganku gini: misalnya sore hari stoknya sudah tipis, kita tentukan minimumnya 10. Worker berjalan dini hari, di jam off-peak, sekitar 00.01. Bisa saja pangkalan KDKMP itu mau mengajukan dulu sebelum worker jalan: “Aduh, nggak bisa jualan nih, lagi ramai banget.”
+
+**\[17:31\]** Dan dia mengajukan manual itu tidak harus saat stok menipis juga ya. Misalnya dia tidak mencatat, tapi sudah terlanjur terjual. Akhirnya dia tetap melakukan pesanan manual.
+
+**\[17:53\]** — Pesanan manual ini revisi dari list ODO yang sudah dibikin, atau beda?\
+— Nggak, beda.\
+— Tapi ini masih di environment ODO, yang biru di atas?\
+— Pengajuan pesanan manual ini di MAP. MAP ada menu sendiri.
+
+**\[18:16\]** — Yang baris atas itu user ya?\
+— Iya, itu aktivitas user. Yang ini Web MAP. \[Membaca diagram swimlane\]
+
+**\[18:44\]** Jadi syarat bisa mengajukan manual tidak harus stok menipis. Selama pagunya masih ada, dia boleh mengajukan lagi.
+
+**\[18:59\]** — Mengajukan lagi maksudnya gimana? Di hari yang sama atau hari selanjutnya, dengan jumlah yang berbeda atau lebih besar?
+
+**\[19:18\]** — Defaultnya di hari yang sama. Misalnya dia mengajukan manual tanggal 17, hari ini. Defaultnya dia mengajukan pesanan hari ini dan minta pengiriman hari ini juga.
+
+**\[19:45\]** Begitu pesanan masuk, datanya masuk ke SIMELON. Di SIMELON divalidasi apakah kuantitas pesanan itu masih sesuai pagu atau tidak. Kalau lebih besar dari pagu, ditolak, dia harus revisi kuantitas. Kalau sesuai pagu, masuk ke SIMELON sebagai pesanan untuk dikirimkan.
+
+**\[20:12\]** — Sesuai pagu harian atau pagu bulanan?\
+— Pagu bulanan. Selama yang bulanan masih ada.
+
+**\[20:25\]** — Tapi nanti mengacak-acak pagu selanjutnya kan? Misalnya hari ini rencananya 100, tiba-tiba penjualannya ramai, tengah hari sudah terjual 95, stok tinggal 5, lalu dia mengajukan lagi 50. Itu akan merusak pagu-pagu berikutnya. Gimana, dia harus revisi ulang?
+
+**\[21:00\]** — Nggak, misalnya gini, Mas. Pagunya sebulan sudah di-set 3.000. Tapi dalam perjalanan, pengiriman tiap hari tidak konsisten 100, ternyata ada yang 80. Jadi 3.000 itu masih fleksibel. Berarti dia bisa mengajukan lagi pesanan.
+
+**\[21:26\]** — Oke. Kan tadi ada koreksi itu ya? Bisa dikoreksi. \[Gangguan suara\]
+
+**\[21:50\]** Pokoknya misalnya pagunya 3.000, kita bikin perencanaan 100, tapi kenyataannya dikirim tidak 100, tapi 80, 90, 75. Kalau dia mau pesan lagi dan masih sesuai pagu 3.000, tidak apa-apa, masih bisa. Walaupun perencanaan tanggal 17 sudah di-set 100, pesan lagi 20 tidak apa-apa, karena tanggal sebelumnya masih ada sisa.
+
+**\[22:23\]** — Oke, kalau seperti itu oke. Namanya juga PO.
+
+**\[22:34\]** — Kadang pesan sekian, dikirim sekian. Akan merusak rencana sih.
+
+**\[22:45\]** — Di sini ada pengingat stok menipis, lalu dia bisa mengajukan pesanan manual. Pengajuan pesanan manual ini masih di ODO? — Nggak. Ini MAP semua. — Oh, berarti bisa mengajukan pesanan lewat MAP juga, selain ODO? — Betul.
+
+**\[23:08\]** — Tapi di bulan itu harus tetap bikin pagunya di ODO dulu. Setelah ada, baru bisa pesan manual. — Iya, betul.
+
+**\[23:18\]** Jadi ODO itu hanya perencanaan ya, guys. Kita merencanakan dalam satu bulan mau beli berapa tabung, 3.000 maksimal. Kita rencanakan tanggal 1 sampai 30: tanggal 1 100 tabung, tanggal 2 100 tabung. Tapi kenyataannya tanggal 1 cuma dikirim 80, ya sudah tidak apa-apa. Makanya dia bisa pesan manual lagi kalau stoknya menipis, walaupun pesanannya tidak sesuai rencana bulanan, selama pagunya masih cukup, tidak melewati batas 3.000.
+
+**\[24:05\]** Pengingat stok menipis ini kita set aja, guys, untuk KDKMP.
+
+**\[24:11\]** — Untuk KDKMP dibikin 2 aja dulu? Atau 5? Dia maksimal jual berapa sih?\
+— 15 ya?\
+— Kata dia KDKMP nggak jual banyak.\
+— Ya sudah, dibikin 5 tabung dulu aja.\
+— 5 tabung itu tipis banget.\
+— Jadi bikin 5 aja dulu. Kita tinggal ngetik yang ribet. \[batas pengingat stok menipis: 5 tabung untuk sementara\]
+
+**\[25:12\]** Pokoknya kamu bikin journey ini di MAP. \[Menunjuk diagram di Notion\]
+
+**\[25:21\]** \[Diskusi jadwal\] — Untuk kapan? Besok sudah banyak libur, 24–25 libur. — Kalau untuk besok kecepatan nggak? Besok sore lah ya, grooming sama Mas Faisal. — Iya boleh. Aku cek dulu.
+
+**\[26:38\]** — Tapi ini tidak ada hubungannya ke dashboard console kan? — Paling cuma GIGR-nya aja. Pangkalan mana yang perlu diaktifkan menu GIGR. — Kayaknya nggak usah. Pokoknya nanti otomatis, yang KDKMP pakai GIGR.
+
+**\[27:18\]** — “Ajukan Pesanan Manual” berarti harusnya muncul kalau dia sudah mengajukan di ODO dulu ya, untuk setup awalnya? — Ajukan Pesanan Manual bisa aktif kalau dia sudah membuat pagu atau PO lewat ODO.
+
+**\[27:45\]** Sebenarnya Ajukan Pesanan Manual ini dalam satu menu, menu Pesanan enaknya. Bayanganku ada menu sendiri, atau di dalam menu Stok, si Pesanan ini. Soalnya nanti ini akan digabung juga dengan proses rekap: yang sudah masuk berapa, realisasinya berapa. Jadi penyaluran juga.
+
+**\[28:29\]** — Pertanyaan: kalau Ajukan Pesanan Manual, masukkan kuantitas, dan ada foto ya? Foto apa, Pram? — Foto itu, Mbak, evidence kalau tabungnya habis. — Kenapa harus begitu ya? — Tapi kalau yang worker, dia tidak perlu foto. — Iya.
+
+**\[29:29\]** Nah, kalau pesanannya sudah oke, baru stoknya masuk lewat penebusan atau penerimaan ya, guys. Jadi pesanan itu belum pasti stoknya masuk. Dibedakan ya, guys.
+
+**\[29:55\]** Kalau sekarang, kalau GIGR-nya sudah di-input, misalnya sudah terima 50 tabung, otomatis stoknya ter-update. Kalau pakai GIGR, misalnya kita sudah pesan 50, stok otomatis bertambah kalau GIGR-nya benar.
+
+**\[30:31\]** Satu lagi, Mbak Inayah, yang terkait worker. Kayaknya perlu disiapkan menu untuk itu: set kuantitas worker, scheduler pemesanan otomatisnya. Kuantitasnya mau di-set berapa, biar user yang set. Bukan hit, cuma set kuantitasnya.
+
+**\[31:07\]** Misalnya sisa pagunya 1.000. Pemesanan otomatisnya mau berapa per hari, 100 atau 200? Kalau dia set 100, pemesanan otomatis akan 100 terus.
+
+**\[31:28\]** — Oh, ada worker dini hari otomatis. Berarti misalnya stok minimumnya 5, itu otomatis. Kalau worker, perlu di-set dulu ya, pesanan otomatisnya berapa? — Dari PO bulanan yang sudah diajukan, kita ambil acuan hariannya? — Jadi di ODO-nya, selain PO bulanan, diatur juga pengajuan otomatis kalau stoknya menipis?
+
+**\[32:12\]** — Pengajuan otomatis itu di kita, Mas, di sistem MAP. Cuma kuantitasnya menurutku bisa di-setup dari MAP.
+
+**\[32:28\]** — Tapi jadinya nggak sesuai dong, Pram? Kita sudah pakai acuan ODO, hariannya berapa, sudah sesuai rencana. Tapi di worker kita kasih sendiri. Nanti perlu divalidasi sama SIMELON. SIMELON setuju atau nggak?
+
+**\[32:49\]** — Nggak sih, Pak. Sebenarnya kuantitas itu bebas. Tidak harus sesuai dengan PO. Yang penting tidak boleh melebihi pagu dan kapasitas truknya.
+
+**\[33:16\]** — Sekali pesan bisa beberapa truk, Pak? Atau cuma satu? — Satu truk, satu pesanan. \[tidak jelas\]
+
+**\[33:37\]** Jadi yang penting kuantitasnya tidak boleh lebih dari pagu.
+
+**\[34:02\]** — Jadi di ODO, pagu itu sisa kuota ya, Mas?\
+— Sisa kuota berdasarkan PO. Misalnya PO 3.000, sudah terealisasi 100, berarti pagunya 2.900. Kalau sisa pagunya 100 dan dia pesan 200, berarti tidak boleh.
+
+**\[34:38\]** Secara perencanaan, misalnya di PO per hari 200. Tapi ketika dia mengajukan manual sejumlah 250 atau 150, sesuai kondisi permintaan di tokonya, itu boleh. Jadi tidak harus sesuai perencanaan di ODO, yang penting tidak melebihi sisa kuota pagu.
+
+**\[35:14\]** Pagu bulanan itu bisa bertambah juga, misalnya kalau dia bikin PO lagi.
+
+**\[35:34\]** Menurutku kuantitas worker ini bisa di-set oleh user KDKMP-nya: berapa pemesanan otomatisnya. Dia kira-kira per hari bisa menjual 100, dia set pemesanan otomatis 100. Atau kalau dia bisa menjual 300 per hari, dia set 300 setiap kali pesanan. Jadi bisa berubah-ubah sesuai kondisi permintaan di tokonya.
+
+**\[36:29\]** — Menurutku begitu ya. — Oke, Mas.
+
+**\[36:53\]** \[Penutup\] — Aku mau ke Pertamina hari ini. Ini masih grooming ya. Pram, nanti sama Mas Faisal ya, kalian berdua.
+
+**\[37:10\]** Yang penting UI-nya dulu. Kalau sama teman-teman dev, kalau tidak ada UI-nya, mereka tidak kebayang. Ini diminta dari Pram, minta cepat. Nanti tanggal 28 checkpoint ke Pertamina, perlu ada visualisasinya. Kalau perlu, desainer langsung datang ke sana juga.
+
+**\[38:08\]** — Ya sudah, aku siap-siap dulu. Itu dulu ya, guys. Kira-kira sudah kebayang kan gambarnya tadi? — Makasih semuanya. Assalamu’alaikum.
+
+</script>
+<!-- ===================== AKHIR NOTULEN ===================== -->
+
+<script>
+(function(){
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('script.notulen'));
+  var meetings = blocks.map(function(b,i){
+    return {id:b.dataset.id||('n'+i), date:b.dataset.date||'', title:b.dataset.title||'Notulen', md:b.textContent};
+  });
+
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function slug(s){return s.toLowerCase().replace(/<[^>]+>/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+
+  // Markdown inline: escapes, bold, italic, code, links
+  function inline(s){
+    var keep=[];
+    s = s.replace(/\\([\\`*_{}\[\]()#+\-.!|>~])/g,function(m,c){keep.push(c);return '\u0000'+(keep.length-1)+'\u0000';});
+    s = esc(s);
+    s = s.replace(/`([^`]+)`/g,'<code>$1</code>');
+    s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+    s = s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+    s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g,'$1<em>$2</em>');
+    s = s.replace(/\u0000(\d+)\u0000/g,function(m,i){return esc(keep[+i]);});
+    return s;
+  }
+  function cells(line){
+    line=line.trim().replace(/^\|/,'').replace(/\|$/,'');
+    var out=[],cur='';
+    for(var i=0;i<line.length;i++){
+      if(line[i]==='\\'&&line[i+1]==='|'){cur+='\\|';i++;continue;}
+      if(line[i]==='|'){out.push(cur);cur='';}else cur+=line[i];
+    }
+    out.push(cur);
+    return out.map(function(c){return c.trim();});
+  }
+
+  // Markdown block renderer → {html, toc}
+  function render(md){
+    var lines = md.replace(/\r/g,'').split('\n');
+    var html=[], toc=[], i=0, inTranscript=false;
+    function para(buf){
+      if(!buf.length) return;
+      var t = buf.map(function(l,k){
+        var hard = /\\$/.test(l) || / {2,}$/.test(l);
+        l = l.replace(/\\$/,'').replace(/ +$/,'');
+        return inline(l) + (hard && k<buf.length-1 ? '<br>' : (k<buf.length-1?' ':''));
+      }).join('');
+      html.push('<p>'+t+'</p>');
+    }
+    var buf=[];
+    while(i<lines.length){
+      var l=lines[i];
+      if(/^\s*$/.test(l)){para(buf);buf=[];i++;continue;}
+      var h=l.match(/^(#{2,4})\s+(.*)$/);
+      if(h){
+        para(buf);buf=[];
+        var level=h[1].length, text=h[2].trim(), id=slug(text)||('s'+i);
+        if(level===2){
+          if(inTranscript){html.push('</details>');inTranscript=false;}
+          toc.push({id:id,text:text});
+          if(/^transkrip/i.test(text)){
+            html.push('<h2 id="'+id+'">'+inline(text)+'</h2><details class="transcript"><summary>Tampilkan transkrip lengkap</summary>');
+            inTranscript=true;
+          } else html.push('<h2 id="'+id+'">'+inline(text)+'</h2>');
+        } else html.push('<h'+level+' id="'+id+'">'+inline(text)+'</h'+level+'>');
+        i++;continue;
+      }
+      if(/^#\s/.test(l)){i++;continue;} // judul H1 diabaikan (pakai data-title)
+      if(/^\s*\|/.test(l) && i+1<lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i+1])){
+        para(buf);buf=[];
+        var head=cells(l); i+=2;
+        var rows=[];
+        while(i<lines.length && /^\s*\|/.test(lines[i])){rows.push(cells(lines[i]));i++;}
+        var t='<div class="tablewrap" tabindex="0" role="region" aria-label="Tabel"><table><thead><tr>'+
+          head.map(function(c){return '<th scope="col">'+inline(c)+'</th>';}).join('')+'</tr></thead><tbody>'+
+          rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+inline(c)+'</td>';}).join('')+'</tr>';}).join('')+
+          '</tbody></table></div>';
+        html.push(t);continue;
+      }
+      var li=l.match(/^(\s*)([-*]|\d+[.)])\s+(.*)$/);
+      if(li){
+        para(buf);buf=[];
+        var ordered=/\d/.test(li[2]);
+        var items=[];
+        while(i<lines.length){
+          var m=lines[i].match(/^(\s*)([-*]|\d+[.)])\s+(.*)$/);
+          if(m){items.push({ind:m[1].length,text:m[3]});i++;continue;}
+          if(/^\s{2,}\S/.test(lines[i]) && items.length){items[items.length-1].text+=' '+lines[i].trim();i++;continue;}
+          break;
+        }
+        var out='', stack=[];
+        items.forEach(function(it,k){
+          var depth=Math.floor(it.ind/2);
+          while(stack.length<depth+1){out+=(ordered&&stack.length===0?'<ol>':'<ul>');stack.push(ordered&&stack.length===0?'ol':'ul');}
+          while(stack.length>depth+1){out+='</li></'+stack.pop()+'>';}
+          if(k>0 && out.slice(-5)!=='<ul>' && out.slice(-5)!=='<ol>') out+='</li>';
+          var task=it.text.match(/^\[( |x|X)\]\s+(.*)$/);
+          out+= task ? '<li class="task">'+inline(task[2]) : '<li>'+inline(it.text);
+        });
+        out+='</li>';
+        while(stack.length){out+='</'+stack.pop()+'>';}
+        html.push(out);continue;
+      }
+      buf.push(l);i++;
+    }
+    para(buf);
+    if(inTranscript) html.push('</details>');
+    return {html:html.join('\n'),toc:toc};
+  }
+
+  meetings.forEach(function(m){ var r=render(m.md); m.html=r.html; m.toc=r.toc; m.text=m.md.toLowerCase(); });
+
+  var listEl=document.getElementById('meetings'), docEl=document.getElementById('doc');
+  var q=document.getElementById('q'), hint=document.getElementById('qhint');
+  var current=null;
+
+  function buildNav(filter){
+    listEl.innerHTML='';
+    var shown=0;
+    meetings.forEach(function(m,idx){
+      if(filter && m.text.indexOf(filter)<0) return;
+      shown++;
+      var li=document.createElement('li');
+      var b=document.createElement('button');
+      b.type='button'; b.className='mbtn';
+      b.setAttribute('aria-current', current===m ? 'true':'false');
+      b.innerHTML='<span class="d">'+esc(m.date)+(idx===0?'<span class="badge">Terbaru</span>':'')+'</span><span class="t">'+esc(m.title)+'</span>';
+      b.addEventListener('click',function(){show(m,true);});
+      li.appendChild(b);
+      if(current===m && m.toc.length){
+        var ul=document.createElement('ul'); ul.className='toc';
+        m.toc.forEach(function(t){
+          var a=document.createElement('a'); a.href='#'+t.id; a.textContent=t.text.replace(/\*\*/g,'');
+          var l2=document.createElement('li'); l2.appendChild(a); ul.appendChild(l2);
+        });
+        li.appendChild(ul);
+      }
+      listEl.appendChild(li);
+    });
+    if(filter) hint.textContent = shown ? shown+' notulen memuat "'+filter+'"' : 'Tidak ada notulen yang memuat "'+filter+'"';
+    else hint.textContent='';
+  }
+
+  function highlight(root, term){
+    if(!term) return 0;
+    var n=0, walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), nodes=[];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      var t=node.nodeValue, low=t.toLowerCase(), at=low.indexOf(term);
+      if(at<0) return;
+      var frag=document.createDocumentFragment(), pos=0;
+      while(at>=0){
+        frag.appendChild(document.createTextNode(t.slice(pos,at)));
+        var mk=document.createElement('mark'); mk.textContent=t.slice(at,at+term.length); frag.appendChild(mk); n++;
+        pos=at+term.length; at=low.indexOf(term,pos);
+      }
+      frag.appendChild(document.createTextNode(t.slice(pos)));
+      node.parentNode.replaceChild(frag,node);
+    });
+    return n;
+  }
+
+  function show(m, focus){
+    current=m;
+    docEl.innerHTML='<p class="meta">'+esc(m.date)+'</p><h2 class="title" tabindex="-1">'+esc(m.title)+'</h2>'+m.html;
+    var term=q.value.trim().toLowerCase();
+    if(term){
+      var n=highlight(docEl,term);
+      if(n){ var d=docEl.querySelector('details.transcript'); if(d && d.querySelector('mark')) d.open=true;
+        var first=docEl.querySelector('mark'); if(first) first.scrollIntoView({block:'center'}); }
+    }
+    buildNav(term);
+    if(location.hash!=='#'+m.id) history.replaceState(null,'','#'+m.id);
+    if(focus && !term){ window.scrollTo(0,0); docEl.querySelector('.title').focus(); }
+    document.title=m.title+' — Notulen KDKMP';
+  }
+
+  q.addEventListener('input',function(){
+    var term=q.value.trim().toLowerCase();
+    if(term && current && current.text.indexOf(term)<0){
+      var hit=meetings.filter(function(m){return m.text.indexOf(term)>=0;})[0];
+      if(hit){show(hit,false);return;}
+    }
+    if(current) show(current,false); else buildNav(term);
+  });
+
+  try{ if(window.top===window) document.getElementById('printbtn').hidden=false; }catch(e){}
+  var start=meetings.filter(function(m){return '#'+m.id===location.hash;})[0]||meetings[0];
+  if(start) show(start,false); else docEl.innerHTML='<p class="empty">Belum ada notulen.</p>';
+  document.getElementById('foot').textContent='Terakhir diperbarui: 18 Des 2026 · '+meetings.length+' notulen';
+})();
+</script>
+</body>
+</html>
